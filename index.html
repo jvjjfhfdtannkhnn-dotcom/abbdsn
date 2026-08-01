@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى أغلى فطومة 🎀✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+        :root {
+            --kitty-pink: #ff85a1;
+            --kitty-deep: #ff4d6d;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #4a1525;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle, #ffccd5 0%, #ffb3c6 50%, #ff8fab 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px;
+        }
+
+        #bgCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .card-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        .kitty-3d-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 4px solid #ffffff;
+            border-radius: 45px;
+            padding: 40px 28px 35px;
+            text-align: center;
+            box-shadow: 
+                0 30px 80px rgba(255, 77, 109, 0.4),
+                0 0 40px rgba(255, 255, 255, 0.9),
+                inset 0 4px 10px rgba(255, 255, 255, 1);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .top-pin {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(70px);
+            width: 40px;
+            height: 25px;
+            background: radial-gradient(circle at 30% 30%, #fff, #ff4d6d);
+            border-radius: 50% / 40%;
+            box-shadow: 0 8px 15px rgba(255, 77, 109, 0.5);
+            border: 2px solid #fff;
+        }
+
+        .kitty-stage-3d {
+            position: relative;
+            width: 135px;
+            height: 135px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffccd5 100%);
+            border: 4px solid #ff4d6d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                0 15px 35px rgba(255, 77, 109, 0.35),
+                inset 0 8px 15px rgba(255, 255, 255, 0.9);
+            transform: translateZ(60px);
+            animation: floatStage 3.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatStage {
+            0% { transform: translateZ(60px) translateY(0) rotate(0deg); }
+            100% { transform: translateZ(85px) translateY(-12px) rotate(3deg); }
+        }
+
+        .kitty-icon-main {
+            font-size: 65px;
+            filter: drop-shadow(0 10px 15px rgba(255, 77, 109, 0.4));
+        }
+
+        .name-badge {
+            position: absolute;
+            bottom: -10px;
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            color: white;
+            font-size: 15px;
+            font-weight: 900;
+            padding: 5px 22px;
+            border-radius: 20px;
+            box-shadow: 0 6px 15px rgba(255, 77, 109, 0.5);
+            border: 2px solid #fff;
+            transform: translateZ(70px);
+        }
+
+        .bubble-title {
+            background: #ffe5ec;
+            border: 2px solid #ff8fab;
+            padding: 8px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 22px;
+            transform: translateZ(45px);
+            box-shadow: 0 8px 20px rgba(255, 143, 171, 0.3);
+        }
+
+        .message-box {
+            font-size: 20px;
+            line-height: 1.9;
+            color: #591629;
+            font-weight: 700;
+            margin-bottom: 28px;
+            min-height: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateZ(40px);
+            padding: 0 10px;
+        }
+
+        .letter-container {
+            background: #fff9fb;
+            border: 2.5px dashed #ff8fab;
+            border-radius: 26px;
+            padding: 24px;
+            text-align: right;
+            max-height: 280px;
+            overflow-y: auto;
+            margin-bottom: 24px;
+            transform: translateZ(45px);
+            box-shadow: inset 0 0 20px rgba(255, 143, 171, 0.15);
+        }
+
+        .letter-container::-webkit-scrollbar { width: 5px; }
+        .letter-container::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+
+        .letter-text {
+            font-size: 19px;
+            line-height: 2.2;
+            color: var(--text-main);
+            font-weight: 600;
+            white-space: pre-line;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 20px;
+            background: #ff4d6d;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+            margin-right: 3px;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .btn-kitty-3d {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            font-size: 21px;
+            font-weight: 900;
+            border-radius: 35px;
+            cursor: pointer;
+            box-shadow: 
+                0 12px 30px rgba(255, 77, 109, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.6);
+            transition: all 0.2s ease;
+            transform: translateZ(55px);
+            width: 100%;
+        }
+
+        .btn-kitty-3d:active {
+            transform: translateZ(25px) scale(0.96);
+        }
+
+        .dots-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+            transform: translateZ(30px);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ffccd5;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            width: 35px;
+            border-radius: 10px;
+            background: #ff4d6d;
+            box-shadow: 0 0 12px rgba(255, 77, 109, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="card-wrapper" id="card3d">
+        <div class="kitty-3d-card">
+            
+            <div class="top-pin"></div>
+
+            <div class="kitty-stage-3d">
+                <div class="kitty-icon-main" id="kittyIcon">🎀</div>
+                <div class="name-badge">فطوم</div>
+            </div>
+
+            <div id="contentArea"></div>
+            <div class="dots-wrapper" id="dotsArea"></div>
+
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const floatingElements = [];
+        const symbols = ['🎀', '💖', '📌', '🌸', '✨', '🐾', '💌'];
+
+        for(let i = 0; i < 35; i++) {
+            floatingElements.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                size: Math.random() * 20 + 14,
+                speedY: Math.random() * 0.9 + 0.3,
+                speedX: (Math.random() - 0.5) * 0.6,
+                symbol: symbols[Math.floor(Math.random() * symbols.length)],
+                opacity: Math.random() * 0.65 + 0.35
+            });
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            floatingElements.forEach(item => {
+                ctx.globalAlpha = item.opacity;
+                ctx.font = `${item.size}px Cairo`;
+                ctx.fillText(item.symbol, item.x, item.y);
+                item.y -= item.speedY;
+                item.x += item.speedX;
+                if(item.y < -30) {
+                    item.y = canvas.height + 30;
+                    item.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        const card = document.getElementById('card3d');
+        document.addEventListener('mousemove', (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 14;
+            let y = (window.innerHeight / 2 - e.pageY) / 14;
+            card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+        document.addEventListener('touchmove', (e) => {
+            let touch = e.touches[0];
+            let x = (window.innerWidth / 2 - touch.pageX) / 14;
+            let y = (window.innerHeight / 2 - touch.pageY) / 14;
+            card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+
+        const steps = [
+            {
+                icon: "🎀",
+                bubble: "هلو بأحلى فطومة ✨",
+                text: "سويتلك هذا التصميم بكل تفاصيله.. قلوب، دبابيس، وهيلو كيتي على ذوقكِ لأنكِ تستاهلين كل شي حلو! 💖",
+                btn: "شنو اكو بعد؟ 👀"
+            },
+            {
+                icon: "🥺💖",
+                bubble: "سالفة من القلب..",
+                text: "تدرين؟ زعلكِ عليّه ابد مو هين، وقلبي ما يطاوعني أشوف عيونكِ الحلوة زعلانة أو متكدرة بسببي.. 🌸",
+                btn: "اكمل وياك 🙈"
+            },
+            {
+                icon: "💌📌",
+                bubble: "اعتذار لطيف ومن القلب",
+                text: "أعتذر منكِ وبكل حب وصدق عن أي شي ضايقكِ، لأن مكانتكِ عندي غالية وحيل تفرق، وضحكتكِ هي أساس اليوم كله! ✨",
+                btn: "قريت الرسالة الأخيره 💌"
+            },
+            {
+                icon: "💖🎀",
+                isFinal: true
+            }
+        ];
+
+        let currentStep = 0;
+
+        function renderDots() {
+            const dotsArea = document.getElementById('dotsArea');
+            dotsArea.innerHTML = '';
+            steps.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = `dot ${idx === currentStep ? 'active' : ''}`;
+                dotsArea.appendChild(dot);
+            });
+        }
+
+        const finalLetter = `إلى أغلى وألطف فطومة 🎀..
+
+والله العظيم كتبت هالكلام من كل قلبي وبدون أي تكلف.. 
+أنتِ مو بس إنسانة عزيزة، أنتِ الضحكة والأمان وكلشي حلو بحياتي. 
+
+أعتذر منكِ من كل قلبي إذا صار مني أي تصرف ضايقكِ أو كدر خاطركِ الصافي، لأن قدركِ بقلبي عالي كلش وما أقبل بيوم أنزل دمعة من عيونكِ الحلوة.
+
+خلّي زعلنا يروح، وخلّي الابتسامة ترتسم على وجهكِ لأن الدنيا بدونكِ ما تنطاق أصلًا! 
+
+أحبكِ وأعزكِ حيل، ويا رب يديمكِ لي وما يحرمني من وجودكِ بحياتي أبداً. 🌸✨`;
+
+        function showStep(index) {
+            const step = steps[index];
+            const contentArea = document.getElementById('contentArea');
+            document.getElementById('kittyIcon').textContent = step.icon;
+
+            if (step.isFinal) {
+                contentArea.innerHTML = `
+                    <div class="letter-container">
+                        <div class="letter-text" id="typewriterTarget"></div>
+                    </div>
+                    <button class="btn-kitty-3d" onclick="restart()">أعشق لطفكِ فطومة 🎀✨</button>
+                `;
+                startTypewriter(finalLetter, document.getElementById('typewriterTarget'));
+            } else {
+                contentArea.innerHTML = `
+                    <div class="bubble-title">${step.bubble}</div>
+                    <div class="message-box">${step.text}</div>
+                    <button class="btn-kitty-3d" onclick="nextStep()">${step.btn}</button>
+                `;
+            }
+            renderDots();
+        }
+
+        function startTypewriter(text, targetEl) {
+            let i = 0;
+            targetEl.innerHTML = '<span class="cursor"></span>';
+            const speed = 28;
+
+            function type() {
+                if (i < text.length) {
+                    const char = text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+                    targetEl.innerHTML = targetEl.innerHTML.replace('<span class="cursor"></span>', '') + char + '<span class="cursor"></span>';
+                    i++;
+                    const container = targetEl.parentElement;
+                    container.scrollTop = container.scrollHeight;
+                    setTimeout(type, speed);
+                }
+            }
+            setTimeout(type, 200);
+        }
+
+        function nextStep() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function restart() {
+            currentStep = 0;
+            showStep(currentStep);
+        }
+
+        showStep(0);
+    </script>
+</body>
+</html>
